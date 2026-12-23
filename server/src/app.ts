@@ -1,0 +1,15 @@
+import express from 'express';
+import { requireAuth } from './lib/auth.js';
+import { errorHandler } from './lib/errors.js';
+import { authRouter } from './routes/auth.js';
+import { budgetRouter } from './routes/budgets.js';
+import { categoryRouter } from './routes/categories.js';
+import { transactionRouter } from './routes/transactions.js';
+
+export const app = express();
+app.use(express.json({ limit: '100kb' }));
+app.use('/api/auth', authRouter);
+app.use('/api/categories', requireAuth, categoryRouter);
+app.use('/api/transactions', requireAuth, transactionRouter);
+app.use('/api/budgets', requireAuth, budgetRouter);
+app.use(errorHandler);
