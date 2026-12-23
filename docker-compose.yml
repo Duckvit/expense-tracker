@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: expense
+      POSTGRES_PASSWORD: expense_dev
+      POSTGRES_DB: expense_tracker
+    ports: ['5433:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U expense -d expense_tracker']
+      interval: 3s
+      retries: 20
+volumes:
+  pgdata:

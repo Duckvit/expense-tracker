@@ -1,0 +1,22 @@
+{
+  "name": "expense-tracker",
+  "private": true,
+  "type": "module",
+  "workspaces": ["shared", "server", "client"],
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build:shared": "npm run build -w shared",
+    "typecheck": "npm run build:shared && npm run typecheck -w server -w client",
+    "lint": "npm run build:shared && eslint .",
+    "db:up": "docker compose up -d --wait",
+    "db:generate": "npm run build:shared && npm run db:generate -w server",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:check": "npm run db:check -w server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.60.0"
+  }
+}
