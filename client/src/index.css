@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --color-paper: #eef3ef;
+  --color-ink: #14324a;
+  --color-rule: #b9cbd3;
+  --color-gain: #17734f;
+  --color-loss: #ab3341;
+}
+body { @apply bg-paper text-ink font-sans; }
+input, select { @apply rounded-sm border border-rule bg-white px-3 py-2; }
+button { @apply cursor-pointer disabled:opacity-50; }
+.btn { @apply rounded-sm bg-ink px-4 py-2 font-medium text-white; }
+.sheet { @apply border-t-2 border-ink bg-white p-4; }

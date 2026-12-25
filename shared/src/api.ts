@@ -57,3 +57,22 @@ export type CreateTransactionInput = z.infer<typeof createTransactionSchema>;
 export type CategoryDto = z.infer<typeof categorySchema>;
 export type TransactionDto = z.infer<typeof transactionSchema>;
 export type BudgetStatusDto = z.infer<typeof budgetStatusSchema>;
+
+export const aiDraftRequestSchema = z.object({
+  text: z.string().trim().max(2000).optional(),
+  image: z.object({
+    mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+    data: z.base64().max(5_500_000),
+  }).optional(),
+}).refine((v) => v.text || v.image, 'Cần nội dung hoặc ảnh hóa đơn');
+
+/** A suggestion only: the user reviews it before it is saved. */
+export const aiDraftSchema = z.object({
+  categoryId: idSchema.nullable(),
+  amount: amountSchema.nullable(),
+  occurredOn: dateSchema.nullable(),
+  note: z.string().max(500),
+});
+export const aiSummaryRequestSchema = z.object({ month: monthSchema });
+export const aiSummarySchema = z.object({ summary: z.string() });
+export type AiDraft = z.infer<typeof aiDraftSchema>;
